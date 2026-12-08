@@ -1374,6 +1374,51 @@ z-index: 10;
   color: var(--paper);
   transform: rotate(30deg);
 }
+/* 信箱按鈕:在齒輪左邊 */
+.corner-settings.corner-mail { right: 58px; }
+.corner-settings.corner-mail:hover { transform: none; }
+.mail-dot {
+  position: absolute; top: -2px; right: -2px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 8px;
+  background: var(--stamp-red); color: #fff;
+  font-size: 10px; line-height: 16px; font-weight: 700;
+  display: none;
+}
+.mail-dot.show { display: block; }
+.mail-item {
+  display: flex; gap: 10px; align-items: center;
+  width: 100%; text-align: left;
+  padding: 10px 12px; margin-bottom: 6px;
+  background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: 6px; cursor: pointer; font: inherit; color: var(--ink);
+}
+.mail-item:hover { border-color: var(--line-dark); }
+.mail-item .mi-title { flex: 1; font-size: 14px; }
+.mail-item .mi-date { font-size: 11px; color: var(--ink-soft); }
+.mail-item.unread .mi-title { font-weight: 700; }
+.mail-item.unread .mi-title::before { content: "● "; color: var(--stamp-red); }
+.mail-back {
+  background: none; border: none; color: var(--ink-soft);
+  font: inherit; font-size: 13px; cursor: pointer; padding: 0; margin-bottom: 8px;
+}
+.mail-body { font-size: 14px; line-height: 1.6; }
+.mail-body .mail-meta { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+.mail-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mail-table th, .mail-table td {
+  border: 1px solid var(--line); padding: 8px; vertical-align: top; text-align: left;
+}
+.mail-table th { background: var(--paper-2); white-space: nowrap; }
+.mail-table td:first-child { font-weight: 700; word-break: break-all; }
+.mail-table ul { margin: 0; padding-left: 18px; }
+.mail-table .mail-pic {
+  background: var(--tape-yellow); border: 1px solid var(--line-dark);
+  border-radius: 4px; padding: 3px 8px; font: inherit; font-size: 12px;
+  cursor: pointer; white-space: nowrap; color: var(--ink);
+}
+.mail-note { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+#mailPicModal .modal { max-width: 560px; text-align: center; }
+#mailPicModal img { width: 100%; border-radius: 6px; display: block; margin-bottom: 8px; }
 
  
 </style>
@@ -1385,6 +1430,13 @@ z-index: 10;
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
       </svg>
+    </button>
+    <button type="button" class="corner-settings corner-mail" id="btnOpenMail" aria-label="信箱">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+      <span class="mail-dot" id="mailDot"></span>
     </button>
     <img src="icon.png" alt="" class="banner-icon">
     <div class="ja">packing notebook</div>
@@ -1739,6 +1791,20 @@ z-index: 10;
     <div class="btn-row" style="border:none;padding-top:4px;">
       <button type="button" class="btn primary" id="btnExportExcel" style="width:100%;">⬇ 匯出 Excel</button>
     </div>
+  </div>
+</div>
+<!-- ===== Modal: 信箱 ===== -->
+<div class="modal-bg" id="mailModal">
+  <div class="modal" style="max-width: 640px;">
+    <button class="modal-close" data-close>×</button>
+    <h2>信 箱</h2>
+    <div id="mailContent"></div>
+  </div>
+</div>
+<div class="modal-bg" id="mailPicModal" style="z-index:110;">
+  <div class="modal">
+    <button class="modal-close" data-close>×</button>
+    <div id="mailPicContent"></div>
   </div>
 </div>
 <!-- ===== Modal: 管理平台 ===== -->
@@ -5635,6 +5701,188 @@ document.getElementById('pmSave').addEventListener('click', () => {
 document.getElementById('btnOpenTools').addEventListener('click', () => {
   document.getElementById('toolsModal').classList.add('show');
 });
+</script>
+
+<!-- ============ 信箱:公告/商品說明信。新信加在 MAILS 最前面,圖放 mail/ 資料夾 ============ -->
+<script>
+(function () {
+  // 「點我」看的圖:每列一組,可以放好幾張
+  const PICS = {
+    fresh:    ['mail/xmas26/giftbox.jpg', 'mail/xmas26/fresh.jpg'],
+    floral:   ['mail/xmas26/giftbox.jpg', 'mail/xmas26/floral.jpg'],
+    pair:     ['mail/xmas26/pair_box.jpg'],
+    hatcat:   ['mail/xmas26/hatcat.jpg', 'mail/xmas26/hatcat_spec.jpg'],
+    tetrapod: ['mail/xmas26/tetrapod_box.jpg', 'mail/xmas26/tetrapod.jpg', 'mail/xmas26/tetrapod_spec.jpg'],
+    luckybag: ['mail/xmas26/luckybag.jpg', 'mail/xmas26/luckybag_spec.jpg'],
+    // 招財禮盒(封條「財福滿盈」)
+    l_oil:      ['mail/lucky/oil_box.jpg', 'mail/lucky/oil_spec.jpg'],
+    l_pair:     ['mail/lucky/box.jpg', 'mail/lucky/pair_spec.jpg'],
+    l_tetrapod: ['mail/lucky/box.jpg', 'mail/lucky/tetrapod.jpg', 'mail/lucky/tetrapod_spec.jpg'],
+    l_cream:    ['mail/lucky/cream_box.jpg', 'mail/lucky/cream_spec.jpg'],
+  };
+  const sub = t => `<br><span style="font-weight:400;font-size:12px;color:var(--ink-soft)">${t}</span>`;
+  const pic = k => `<button type="button" class="mail-pic" data-pics="${k}">點我</button>`;
+
+  const MAILS = [
+    {
+      id: '2026-12-08-lucky-box',
+      date: '2026-12-08',
+      title: '招財禮盒內容物(非聖誕版・好運禮盒)',
+      html: `
+<div style="margin-bottom:8px;">品項跟聖誕禮盒差不多,差別:<b>木片是一般木片(沒有聖誕雷雕)</b>、<b>盒子封條是「財福滿盈」招財禮盒</b>。</div>
+<table class="mail-table">
+  <thead><tr><th>印單後的名稱</th><th>內容物</th><th>包裝方式</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>胖胖貓(小)黃金+薰衣草${sub('精油禮盒;官網會印成 胖胖貓(小)黃金+木+薰衣草')}</td>
+      <td><ul>
+        <li>胖胖貓(小) ×1(顏色、金運／招福看單)</li>
+        <li>精油 5ml ×1(香味看單)</li>
+        <li>木片 ×1(一般木片)</li>
+      </ul></td>
+      <td>${pic('l_oil')}</td>
+    </tr>
+    <tr>
+      <td>胖胖貓(小)黃一對+木片${sub('一對禮盒')}</td>
+      <td><ul>
+        <li>胖胖貓(小) ×2(金運+招福一對,顏色看單)</li>
+        <li>木片 ×1(一般木片)</li>
+      </ul></td>
+      <td>${pic('l_pair')}</td>
+    </tr>
+    <tr>
+      <td>【好運禮盒】消波塊4.5公分 + 精油: 佛手柑${sub('LINE 的寫法;蝦皮/官網印成 消波塊4.5cm+佛手柑')}</td>
+      <td><ul>
+        <li>消波塊 4.5cm ×1</li>
+        <li>精油 5ml ×1:佛手柑／薰衣草／玫瑰天竺葵(看單)</li>
+      </ul></td>
+      <td>${pic('l_tetrapod')}</td>
+    </tr>
+    <tr>
+      <td>胖胖貓(小)黃金+護手霜${sub('護手霜禮盒')}</td>
+      <td><ul>
+        <li>胖胖貓(小) ×1(顏色、金運／招福看單)</li>
+        <li>護手霜 30g ×1</li>
+        <li>木片:單上有「加購: 木片」才放</li>
+      </ul></td>
+      <td>${pic('l_cream')}</td>
+    </tr>
+  </tbody>
+</table>
+<div class="mail-note">※ 全部裝「財福滿盈」招財禮盒。印單上的顏色、精油是範例,實際照單上寫的放。</div>`
+    },
+    {
+      id: '2026-12-08-xmas-box',
+      date: '2026-12-08',
+      title: '聖誕禮盒內容物',
+      html: `
+<table class="mail-table">
+  <thead><tr><th>印單後的名稱</th><th>內容物</th><th>包裝方式</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>【聖誕禮盒】胖胖貓(小)黃金+甜橙+聖誕雷雕木片<br><span style="font-weight:400;font-size:12px;color:var(--ink-soft)">清新款</span></td>
+      <td><ul>
+        <li>胖胖金運貓(小) ×1(顏色看單)</li>
+        <li>精油 5ml ×1:檸檬／甜橙／茶樹(看單)</li>
+        <li>聖誕雷雕木片 ×1(圖案隨機)</li>
+      </ul></td>
+      <td>${pic('fresh')}</td>
+    </tr>
+    <tr>
+      <td>【聖誕禮盒】胖胖貓(小)黃金+薰衣草+聖誕雷雕木片<br><span style="font-weight:400;font-size:12px;color:var(--ink-soft)">芬芳款</span></td>
+      <td><ul>
+        <li>胖胖金運貓(小) ×1(顏色看單)</li>
+        <li>精油 5ml ×1:薰衣草／佛手柑／玫瑰天竺葵(看單)</li>
+        <li>聖誕雷雕木片 ×1(圖案隨機)</li>
+      </ul></td>
+      <td>${pic('floral')}</td>
+    </tr>
+    <tr>
+      <td>【聖誕禮盒】胖胖貓(小)黃一對+聖誕雷雕木片</td>
+      <td><ul>
+        <li>胖胖貓(小) ×2(一對,顏色看單)</li>
+        <li>聖誕雷雕木片 ×1(圖案隨機)</li>
+      </ul></td>
+      <td>${pic('pair')}</td>
+    </tr>
+    <tr>
+      <td>胖胖貓(大)黃金+附聖誕帽</td>
+      <td><ul>
+        <li>胖胖貓(大) ×1(顏色、款式看單)</li>
+        <li>木片 ×1</li>
+        <li>聖誕帽 ×1(一定要放!)</li>
+      </ul></td>
+      <td>${pic('hatcat')}</td>
+    </tr>
+    <tr>
+      <td>【聖誕禮盒】消波塊4.5cm+薰衣草</td>
+      <td><ul>
+        <li>消波塊 4.5cm ×1</li>
+        <li>精油 5ml ×1:佛手柑／薰衣草／玫瑰天竺葵(看單)</li>
+        <li>禮盒 ×1</li>
+      </ul></td>
+      <td>${pic('tetrapod')}</td>
+    </tr>
+    <tr>
+      <td>【聖誕福袋】</td>
+      <td><ul>
+        <li>隨機:水泥擴香公仔、天然精油、聖誕配件</li>
+        <li>總價值 NT$500</li>
+        <li>用紅色提袋裝</li>
+      </ul></td>
+      <td>${pic('luckybag')}</td>
+    </tr>
+  </tbody>
+</table>
+<div class="mail-note">※ 印單上的顏色、精油是範例,實際照單上寫的放。</div>`
+    },
+  ];
+
+  const READ_KEY = 'niyan_mail_read';
+  const readSet = () => { try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); } catch (e) { return new Set(); } };
+  const markRead = id => { const s = readSet(); s.add(id); localStorage.setItem(READ_KEY, JSON.stringify([...s])); };
+
+  const dot = document.getElementById('mailDot');
+  const box = document.getElementById('mailContent');
+  function refreshDot() {
+    const r = readSet();
+    const n = MAILS.filter(m => !r.has(m.id)).length;
+    dot.textContent = n;
+    dot.classList.toggle('show', n > 0);
+  }
+  function showList() {
+    const r = readSet();
+    box.innerHTML = MAILS.length ? MAILS.map(m =>
+      `<button type="button" class="mail-item${r.has(m.id) ? '' : ' unread'}" data-mail="${m.id}">
+         <span class="mi-title">${m.title}</span><span class="mi-date">${m.date}</span>
+       </button>`).join('') : '<div style="text-align:center;color:var(--ink-soft)">目前沒有信</div>';
+  }
+  function showMail(id) {
+    const m = MAILS.find(x => x.id === id);
+    if (!m) return;
+    markRead(id); refreshDot();
+    box.innerHTML = `<button type="button" class="mail-back" data-mail-back>← 回信箱</button>
+      <div class="mail-body"><div style="font-weight:700;font-size:16px;">${m.title}</div>
+      <div class="mail-meta">${m.date}</div>${m.html}</div>`;
+  }
+
+  document.getElementById('btnOpenMail').addEventListener('click', () => {
+    showList();
+    document.getElementById('mailModal').classList.add('show');
+  });
+  box.addEventListener('click', e => {
+    const item = e.target.closest('[data-mail]');
+    if (item) return showMail(item.dataset.mail);
+    if (e.target.closest('[data-mail-back]')) return showList();
+    const p = e.target.closest('[data-pics]');
+    if (p) {
+      document.getElementById('mailPicContent').innerHTML =
+        (PICS[p.dataset.pics] || []).map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+      document.getElementById('mailPicModal').classList.add('show');
+    }
+  });
+  refreshDot();
+})();
 </script>
 <script>
 (function () {
