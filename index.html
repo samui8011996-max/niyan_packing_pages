@@ -5720,6 +5720,7 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
     l_tetrapod: ['mail/lucky/box.jpg', 'mail/lucky/tetrapod.jpg', 'mail/lucky/tetrapod_spec.jpg'],
     l_cream:    ['mail/lucky/cream_box.jpg', 'mail/lucky/cream_spec.jpg'],
   };
+  const pf = t => `<span style="font-weight:400;font-size:11px;color:var(--ink-soft)">${t}:</span>`;
   const sub = t => `<br><span style="font-weight:400;font-size:12px;color:var(--ink-soft)">${t}</span>`;
   const pic = k => `<button type="button" class="mail-pic" data-pics="${k}">點我</button>`;
 
@@ -5727,14 +5728,17 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
     {
       id: '2026-12-08-lucky-box',
       date: '2026-12-08',
-      title: '招財禮盒內容物(非聖誕版・好運禮盒)',
+      title: '好運禮盒內容物',
       html: `
-<div style="margin-bottom:8px;">品項跟聖誕禮盒差不多,差別:<b>木片是一般木片(沒有聖誕雷雕)</b>、<b>盒子封條是「財福滿盈」招財禮盒</b>。</div>
 <table class="mail-table">
-  <thead><tr><th>印單後的名稱</th><th>內容物</th><th>包裝方式</th></tr></thead>
+  <thead><tr><th>平台解析後名稱</th><th>內容物</th><th>包裝方式</th></tr></thead>
   <tbody>
     <tr>
-      <td>胖胖貓(小)黃金+薰衣草${sub('精油禮盒;官網會印成 胖胖貓(小)黃金+木+薰衣草')}</td>
+      <td><ul>
+        <li>${pf('LINE')}【好運禮盒】胖胖貓 (小)+精油禮盒 顏色: 黃, 款式: 金運, 精油: 薰衣草</li>
+        <li>${pf('蝦皮')}【好運禮盒】胖胖貓(小)黃金+薰衣草</li>
+        <li>${pf('官網')}【好運禮盒】胖胖貓(小)黃金+木+薰衣草</li>
+      </ul></td>
       <td><ul>
         <li>胖胖貓(小) ×1(顏色、金運／招福看單)</li>
         <li>精油 5ml ×1(香味看單)</li>
@@ -5743,7 +5747,9 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
       <td>${pic('l_oil')}</td>
     </tr>
     <tr>
-      <td>胖胖貓(小)黃一對+木片${sub('一對禮盒')}</td>
+      <td><ul>
+        <li>${pf('蝦皮')}【好運禮盒】胖胖貓(小)黃一對+木片</li>
+      </ul></td>
       <td><ul>
         <li>胖胖貓(小) ×2(金運+招福一對,顏色看單)</li>
         <li>木片 ×1(一般木片)</li>
@@ -5751,7 +5757,11 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
       <td>${pic('l_pair')}</td>
     </tr>
     <tr>
-      <td>【好運禮盒】消波塊4.5公分 + 精油: 佛手柑${sub('LINE 的寫法;蝦皮/官網印成 消波塊4.5cm+佛手柑')}</td>
+      <td><ul>
+        <li>${pf('LINE')}【好運禮盒】消波塊4.5公分 + 精油: 佛手柑</li>
+        <li>${pf('蝦皮')}【好運禮盒】消波塊4.5cm+佛手柑</li>
+        <li>${pf('官網')}【好運禮盒】消波塊4.5cm+佛手柑</li>
+      </ul></td>
       <td><ul>
         <li>消波塊 4.5cm ×1</li>
         <li>精油 5ml ×1:佛手柑／薰衣草／玫瑰天竺葵(看單)</li>
@@ -5759,7 +5769,11 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
       <td>${pic('l_tetrapod')}</td>
     </tr>
     <tr>
-      <td>胖胖貓(小)黃金+護手霜${sub('護手霜禮盒')}</td>
+      <td><ul>
+        <li>${pf('LINE')}【好運禮盒】胖胖貓 (小)+護手霜禮盒 顏色: 黃, 款式: 金運</li>
+        <li>${pf('蝦皮')}【好運禮盒】胖胖貓(小)黃金+護手霜</li>
+        <li>${pf('官網')}【好運禮盒】胖胖貓(小)黃金+護手霜</li>
+      </ul></td>
       <td><ul>
         <li>胖胖貓(小) ×1(顏色、金運／招福看單)</li>
         <li>護手霜 30g ×1</li>
@@ -5769,7 +5783,7 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
     </tr>
   </tbody>
 </table>
-<div class="mail-note">※ 全部裝「財福滿盈」招財禮盒。印單上的顏色、精油是範例,實際照單上寫的放。</div>`
+<div class="mail-note">※ 全部裝招財禮盒(封條「財福滿盈」)。印單上的顏色、精油是範例,實際照單上寫的放。</div>`
     },
     {
       id: '2026-12-08-xmas-box',
