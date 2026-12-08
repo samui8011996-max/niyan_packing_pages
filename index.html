@@ -1418,6 +1418,34 @@ z-index: 10;
   cursor: pointer; white-space: nowrap; color: var(--ink);
 }
 .mail-note { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+/* 手機:表格改成一品項一張卡片,上面名稱、中間內容物、底下包裝方式+看圖 */
+@media (max-width: 600px) {
+  #mailModal { padding: 10px; }
+  #mailModal .modal { padding: 20px 14px 14px; max-height: 94vh; }
+  .mail-table thead { display: none; }
+  .mail-table, .mail-table tbody, .mail-table tr, .mail-table td { display: block; width: 100%; }
+  .mail-table tr {
+    border: 1px solid var(--line-dark); border-radius: 8px;
+    background: var(--paper-2); padding: 10px 12px; margin-bottom: 10px;
+  }
+  .mail-table th, .mail-table td { border: none; padding: 0; }
+  .mail-table td:first-child {
+    font-size: 14px; word-break: normal; overflow-wrap: anywhere;
+    padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--line-dark);
+  }
+  .mail-table td:nth-child(2) { font-size: 14px; margin-bottom: 8px; }
+  .mail-table td:nth-child(2)::before {
+    content: "內容物"; display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 2px;
+  }
+  .mail-table ul { padding-left: 18px; }
+  .mail-table li { margin-bottom: 2px; }
+  .mail-table td.mail-pack, .mail-table td:last-child {
+    display: inline-block; width: auto; vertical-align: middle;
+  }
+  .mail-table td.mail-pack { margin-right: 12px; font-size: 14px; }
+  .mail-table td.mail-pack::before { content: "包裝:"; color: var(--ink-soft); font-weight: 400; }
+  .mail-table .mail-pic { padding: 6px 16px; font-size: 13px; }
+}
 #mailPicModal .modal { max-width: 560px; text-align: center; }
 #mailPicModal img { width: 100%; border-radius: 6px; display: block; margin-bottom: 8px; }
 #mailPicModal .mail-row { display: flex; gap: 6px; justify-content: center; }
