@@ -1420,6 +1420,9 @@ z-index: 10;
 .mail-note { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
 #mailPicModal .modal { max-width: 560px; text-align: center; }
 #mailPicModal img { width: 100%; border-radius: 6px; display: block; margin-bottom: 8px; }
+#mailPicModal .mail-row { display: flex; gap: 6px; justify-content: center; }
+#mailPicModal .mail-row img { flex: 1; min-width: 0; max-width: 50%; object-fit: contain; margin-bottom: 0; }
+#mailPicModal .mail-cap { font-size: 13px; font-weight: 700; margin: 4px 0 14px; }
 
  
 </style>
@@ -5716,9 +5719,18 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
     tetrapod: ['mail/xmas26/tetrapod_box.jpg', 'mail/xmas26/tetrapod.jpg', 'mail/xmas26/tetrapod_spec.jpg'],
     luckybag: ['mail/xmas26/luckybag.jpg', 'mail/xmas26/luckybag_spec.jpg'],
     // 招財禮盒(封條「財福滿盈」)
-    l_oil:      ['mail/lucky/oil_spec.jpg'],   // 財福滿盈盒的實拍照都配甜橙,花香款沒有,先只放規格圖
+    l_oil:      ['mail/lucky/oil_floral_box.jpg', 'mail/lucky/oil_spec.jpg'],
     l_oil10:    ['mail/lucky/oil_box.jpg', 'mail/lucky/oil10_spec.jpg'],
-    l_tetrapod: ['mail/lucky/box.jpg', 'mail/lucky/tetrapod.jpg', 'mail/lucky/tetrapod_spec.jpg'],
+    // 羊年禮盒
+    sheep:      ['mail/sheep/box.jpg', 'mail/sheep/oils.jpg', 'mail/sheep/spec.jpg'],
+    sheep1:     ['mail/sheep/single.jpg', 'mail/sheep/pack.jpg', 'mail/sheep/spec.jpg'],
+    // 沒有「好運禮盒+消波塊」的合照:上面放內容物,底下放好運禮盒照(盒子參考)
+    l_tetrapod: [
+      { row: ['mail/lucky/tp_item.jpg'], cap: '消波塊 4.5cm ×1' },
+      { row: ['mail/lucky/oil_bergamot.jpg', 'mail/lucky/oil_lavender.jpg', 'mail/lucky/oil_geranium.jpg'], cap: '精油 5ml ×1(三選一,看單)' },
+      { src: 'mail/lucky/box.jpg', cap: '裝好運禮盒(照片只是看盒子,裡面放上面的東西)' },
+      'mail/lucky/tetrapod_spec.jpg',
+    ],
     l_cream:    ['mail/lucky/cream_box.jpg', 'mail/lucky/cream_spec.jpg'],
   };
   const pf = t => `<span style="font-weight:400;font-size:11px;color:var(--ink-soft)">${t}:</span>`;
@@ -5726,6 +5738,37 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
   const pic = k => `<button type="button" class="mail-pic" data-pics="${k}">點我</button>`;
 
   const MAILS = [
+    {
+      id: '2026-12-08-sheep-box',
+      date: '2026-12-08',
+      title: '羊年禮盒內容物',
+      html: `
+<table class="mail-table">
+  <thead><tr><th>平台解析後名稱</th><th>內容物</th><th>包裝方式</th><th>看圖</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span style="font-weight:400;color:var(--ink-soft)">單入:還沒有訂單,第一筆單出來再補</span></td>
+      <td><ul>
+        <li>羊年胖胖貓(大) ×1</li>
+        <li>木片 ×1</li>
+      </ul></td>
+      <td class="mail-pack">灰色提盒</td>
+      <td>${pic('sheep1')}</td>
+    </tr>
+    <tr>
+      <td><span style="font-weight:400;color:var(--ink-soft)">禮盒:還沒有訂單,第一筆單出來再補</span></td>
+      <td><ul>
+        <li>羊年胖胖貓(大) ×1</li>
+        <li>木片 ×1</li>
+        <li>精油 5ml ×1:薰衣草／玫瑰天竺葵／佛手柑(看單)</li>
+      </ul></td>
+      <td class="mail-pack">好運禮盒</td>
+      <td>${pic('sheep')}</td>
+    </tr>
+  </tbody>
+</table>
+<div class="mail-note">※ 有加精油的才是禮盒裝。</div>`
+    },
     {
       id: '2026-12-08-lucky-box',
       date: '2026-12-08',
@@ -5898,7 +5941,12 @@ document.getElementById('btnOpenTools').addEventListener('click', () => {
     const p = e.target.closest('[data-pics]');
     if (p) {
       document.getElementById('mailPicContent').innerHTML =
-        (PICS[p.dataset.pics] || []).map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+        (PICS[p.dataset.pics] || []).map(it => {
+          if (typeof it === 'string') return `<img src="${it}" alt="" loading="lazy">`;
+          const cap = it.cap ? `<div class="mail-cap">${it.cap}</div>` : '';
+          if (it.row) return `<div class="mail-row">${it.row.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</div>${cap}`;
+          return `<img src="${it.src}" alt="" loading="lazy">${cap}`;
+        }).join('');
       document.getElementById('mailPicModal').classList.add('show');
     }
   });
